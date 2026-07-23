@@ -1,0 +1,46 @@
+<Project>
+    <Target Name="ThunderstoreStageFiles" AfterTargets="Build" Condition="'$(CreateThunderstorePackage)' == 'true'">
+        <ItemGroup>
+            <ThunderstoreFile Condition="'%(ThunderstoreFile.TargetPath)' == ''">
+                <TargetPath>%(Filename)%(Extension)</TargetPath>
+            </ThunderstoreFile>
+            <ThunderstoreFile Condition="'%(ThunderstoreFile.FromProject)' == 'true'">
+                <SourcePath>$(ProjectDir)</SourcePath>
+            </ThunderstoreFile>
+            <ThunderstoreFile Condition="'%(ThunderstoreFile.FromProject)' != 'true'">
+                <SourcePath>$(OutputPath)</SourcePath>
+            </ThunderstoreFile>
+        </ItemGroup>
+        <Message Text="Staging files for Thunderstore in $(OutputPath)_ThunderstoreBuild" Importance="High" />
+        <!-- Clean up previous staged files -->
+        <RemoveDir Directories="$(OutputPath)_ThunderstoreBuild/" />
+        <!-- Add stuff included from ThunderstoreFile -->
+        <Copy
+            SourceFiles="@(ThunderstoreFile->'%(SourcePath)%(Identity)')"
+            DestinationFiles="@(ThunderstoreFile->'$(OutputPath)_ThunderstoreBuild/%(TargetPath)')"
+            ContinueOnError="true" />
+    </Target>
+
+    <Target Name="ThunderstoreMakeManifest" AfterTargets="ThunderstoreStageFiles" Inputs="$(MSBuildAllProjects)" Outputs="$(OutputPath)_ThunderstoreBuild/manifest.json" Condition="'$(CreateThunderstorePackage)' == 'true'">
+        <Message Text="Generating manifest in $(OutputPath)_ThunderstoreBuild/manifest.json" Importance="High" />
+        <PropertyGroup>
+            <GeneratedText>
+                <![CDATA[
+{
+  "name": "$(ThunderstorePackageName)",
+  "version_number": "$(Version)",
+  "website_url": "$(ThunderstoreWebsite)",
+  "description": "$(ThunderstorePackageDescription)",
+  "dependencies": [@(ThunderstoreDependency->'"%(Identity)"', ',')]
+}
+]]>
+            </GeneratedText>
+            <GeneratedFilePath>$(OutputPath)_ThunderstoreBuild/manifest.json</GeneratedFilePath>
+        </PropertyGroup>
+        <ItemGroup>
+            <Compile Include="$(GeneratedFilePath)" />
+            <FileWrites Include="$(GeneratedFilePath)" />
+        </ItemGroup>
+        <WriteLinesToFile Lines="$(GeneratedText)" File="$(GeneratedFilePath)" WriteOnlyWhenDifferent="true" Overwrite="true" />
+    </Target>
+</Project>

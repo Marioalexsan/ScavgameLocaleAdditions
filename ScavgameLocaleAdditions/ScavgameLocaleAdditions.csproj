@@ -1,0 +1,69 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Marioalexsan.ScavgameLocaleAdditions</AssemblyName>
+        <Product>ScavgameLocaleAdditions</Product>
+        <Version>0.0.1</Version>
+        <RootNamespace>Marioalexsan.ScavgameLocaleAdditions</RootNamespace>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <BepInExPluginGuid>Marioalexsan.ScavgameLocaleAdditions</BepInExPluginGuid>
+    </PropertyGroup>
+    
+    <!-- Build config -->
+    <PropertyGroup>
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>embedded</DebugType>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+        <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Platforms>AnyCPU</Platforms>
+    </PropertyGroup>
+    
+    <!-- Thunderstore configuration -->
+    <PropertyGroup>
+        <CreateThunderstorePackage>true</CreateThunderstorePackage>
+        <InstallLocally>true</InstallLocally>
+        <ThunderstorePackageName>ScavgameLocaleAdditions</ThunderstorePackageName>
+        <ThunderstoreTeamName>Marioalexsan</ThunderstoreTeamName>
+        <ThunderstorePackageDescription>Helper mod for translating Casualties: Unknown.</ThunderstorePackageDescription>
+        <ThunderstoreWebsite>https://orsonik.itch.io/scav-prototype</ThunderstoreWebsite>
+    </PropertyGroup>
+    <ItemGroup>
+        <ThunderstoreDependency Include="BepInEx-BepInExPack-5.4.2304" Visible="false" />
+
+        <ThunderstoreFile Include="$(AssemblyName).dll" TargetPath="BepInEx/plugins/$(AssemblyName).dll" Visible="false" />
+        <ThunderstoreFile Include="../README.md" FromProject="true" Visible="false" />
+        <ThunderstoreFile Include="../CHANGELOG.md" FromProject="true" Visible="false" />
+        <ThunderstoreFile Include="../icon.png" FromProject="true" Visible="false" />
+        <ThunderstoreFile Include="../LICENSE" FromProject="true" Visible="false" />
+    </ItemGroup>
+    
+    <!-- Dependencies -->
+    <PropertyGroup>
+        <GamePath>/home/alex/.local/share/Steam/steamapps/common/Casualties Unknown Demo</GamePath>
+        <AssemblyCSharpDir>$(GamePath)/CasualtiesUnknown_Data/Managed/</AssemblyCSharpDir>
+        <PluginsDir>$(GamePath)/BepInEx/plugins/</PluginsDir>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="BepInEx.Analyzers" PrivateAssets="all" Version="1.*" />
+        <PackageReference Include="BepInEx.Core" Version="5.4.*" />
+        <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+
+        <PackageReference Include="UnityEngine.Modules" Version="2022.3.62">
+            <IncludeAssets>all</IncludeAssets>
+            <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+        
+        <Reference Include="$(AssemblyCSharpDir)Assembly-CSharp.dll" Publicize="true" Private="False" />
+        <Reference Include="$(AssemblyCSharpDir)UnityEngine.UI.dll" Private="False" />
+        <Reference Include="$(AssemblyCSharpDir)Newtonsoft.Json.dll" Private="False" />
+        <Reference Include="$(AssemblyCSharpDir)Unity.TextMeshPro.dll" Private="False" />
+    </ItemGroup>
+    
+    <Import Project="Package.targets" />
+</Project>
