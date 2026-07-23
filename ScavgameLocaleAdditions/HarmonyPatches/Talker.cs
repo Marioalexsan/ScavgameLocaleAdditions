@@ -10,10 +10,9 @@ static class Talker_Patch
     private static MethodInfo GetCharacter = AccessTools.Method(typeof(Locale), nameof(Locale.GetCharacter), [typeof(string)]);
 
     [HarmonyPatch(typeof(Talker), nameof(Talker.Update))]
-    private static class Update
+    public static class Update
     {
-        // ReSharper disable once UnusedMember.Local
-        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code)
+        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code)
         {
             var matcher = new CodeMatcher(code);
 

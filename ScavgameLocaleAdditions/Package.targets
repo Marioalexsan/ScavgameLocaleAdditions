@@ -43,4 +43,13 @@
         </ItemGroup>
         <WriteLinesToFile Lines="$(GeneratedText)" File="$(GeneratedFilePath)" WriteOnlyWhenDifferent="true" Overwrite="true" />
     </Target>
+
+    <Target Name="ThunderstoreMakePackage" AfterTargets="ThunderstoreMakeManifest" Condition="'$(CreateThunderstorePackage)' == 'true'">
+        <Message Text="Creating Thunderstore package in $(ProjectDir)_ThunderstoreBuild" Importance="High" />
+        <MakeDir Directories="$(ProjectDir)_ThunderstoreBuild" ContinueOnError="true" />
+        <Delete Files="$(ProjectDir)_ThunderstoreBuild/$(ThunderstoreTeamName)-$(ThunderstorePackageName)-$(Version).zip" TreatErrorsAsWarnings="true"/>
+        <ZipDirectory
+                SourceDirectory="$(OutputPath)_ThunderstoreBuild"
+                DestinationFile="$(ProjectDir)_ThunderstoreBuild/$(ThunderstoreTeamName)-$(ThunderstorePackageName)-$(Version).zip" />
+    </Target>
 </Project>

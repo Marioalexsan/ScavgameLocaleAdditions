@@ -110,7 +110,6 @@ public class ScavgameLocaleAdditions : MonoBehaviour
         }
     }
 
-    // ReSharper disable once UnusedMember.Local
     internal static void TestLimb(string key)
     {
         var body = UnityEngine.Object.FindObjectOfType<Body>();
